@@ -1,0 +1,247 @@
+╔════════════════════════════════════════════════════════════════╗
+║              DISKCLEANER TOOL - FOLDER STRUCTURE              ║
+╚════════════════════════════════════════════════════════════════╝
+
+📍 LOKASI UTAMA:
+════════════════
+C:\DiskCleaner_Tool\
+
+═══════════════════════════════════════════════════════════════════
+
+📊 VISUAL STRUKTUR:
+═══════════════════
+
+C:\
+└── DiskCleaner_Tool\
+    ├── 📄 README.txt                ← Baca ini dulu!
+    ├── 📄 FOLDER_STRUCTURE.txt      ← File ini
+    │
+    ├── 🚀 DiskCleaner.ps1           ← MAIN TOOL! Jalankan ini!
+    │   (28 KB, PowerShell script)
+    │   (Auto admin elevation)
+    │   (No dependencies)
+    │
+    ├── 📚 Documentation\
+    │   ├── 00_START_HERE.txt        ← Overview (10 min read)
+    │   ├── QUICK_RUN.txt            ← 5-step guide (2 min read)
+    │   ├── CARA_MENJALANKAN.txt      ← Lengkap tutorial (5 min)
+    │   ├── DISK_CLEANER_README.txt   ← Quick ref (3 min)
+    │   └── DISK_CLEANER_GUIDE.md     ← Full manual (10 min)
+    │
+    ├── 🔧 Backup\
+    │   ├── cleanup_disk.ps1         ← Alt PowerShell script
+    │   └── cleanup_disk.bat          ← Alt Batch script
+    │
+    └── 📝 Logs\
+        └── (Auto-created when running)
+            ├── cleaner_20260614.log  ← Day 1 logs
+            ├── cleaner_20260615.log  ← Day 2 logs
+            └── ... (one per day)
+
+═══════════════════════════════════════════════════════════════════
+
+🗂️ FILE BREAKDOWN:
+═══════════════════
+
+ROOT FOLDER (C:\DiskCleaner_Tool\)
+──────────────────────────────────
+
+📄 README.txt
+   └─ Main folder guide, start here after QUICK_RUN.txt
+   └─ Size: ~5 KB
+
+📄 FOLDER_STRUCTURE.txt
+   └─ This file, explains folder organization
+   └─ Size: ~2 KB
+
+🚀 DiskCleaner.ps1 ⭐⭐⭐
+   ├─ MAIN EXECUTABLE TOOL
+   ├─ Interactive menu system
+   ├─ 4 scan categories
+   ├─ Dry-run preview
+   ├─ Safety ratings
+   ├─ Auto admin elevation
+   ├─ Detailed logging
+   └─ Size: 28 KB
+
+───────────────────────────────────────────────────────────────
+
+📚 DOCUMENTATION\ (5 files)
+────────────────────────────
+
+📄 00_START_HERE.txt (12 KB)
+   ├─ Comprehensive overview
+   ├─ All features explained
+   ├─ Recommended usage path
+   ├─ Expected results
+   └─ Read this first!
+
+📄 QUICK_RUN.txt (4.5 KB)
+   ├─ Super concise 5-step guide
+   ├─ Visual step-by-step
+   ├─ Fastest way to run
+   └─ Best for impatient users
+
+📄 CARA_MENJALANKAN.txt (16 KB)
+   ├─ Complete Indonesian guide
+   ├─ 3 different ways to run
+   ├─ Detailed troubleshooting
+   ├─ Examples & tips
+   └─ Most comprehensive tutorial
+
+📄 DISK_CLEANER_README.txt (7 KB)
+   ├─ Quick reference
+   ├─ Features list
+   ├─ Quick start
+   └─ FAQ
+
+📄 DISK_CLEANER_GUIDE.md (9.2 KB)
+   ├─ Full advanced manual
+   ├─ All features detailed
+   ├─ Advanced customization
+   ├─ FAQ & troubleshooting
+   └─ For power users
+
+───────────────────────────────────────────────────────────────
+
+🔧 BACKUP\ (Alternative tools)
+────────────────────────────────
+
+📄 cleanup_disk.ps1 (7.5 KB)
+   ├─ Alternative PowerShell cleanup script
+   ├─ From initial disk analysis
+   ├─ Simplified approach
+   └─ Can use if DiskCleaner has issues
+
+📄 cleanup_disk.bat (4.5 KB)
+   ├─ Batch file version
+   ├─ Can run without PowerShell
+   └─ Alternative option
+
+───────────────────────────────────────────────────────────────
+
+📝 LOGS\ (Auto-created)
+────────────────────────
+
+📄 cleaner_YYYYMMDD.log
+   ├─ One log file per day
+   ├─ Format: cleaner_20260614.log
+   ├─ Contains all scan/delete records
+   ├─ Auto-created first time you run DiskCleaner
+   └─ View with Notepad
+
+═══════════════════════════════════════════════════════════════════
+
+📋 QUICK REFERENCE:
+═══════════════════
+
+┌─────────────────────────────────────────────────────────────┐
+│ LOKASI          │ TUJUAN                                     │
+├─────────────────────────────────────────────────────────────┤
+│ Root folder     │ Main tool + folder info                    │
+│ DiskCleaner.ps1 │ Run this to start cleaning!                │
+│ README.txt      │ Folder overview & quick start              │
+│ Documentation\  │ Read guides here                           │
+│ Backup\         │ Alternative scripts (backup)               │
+│ Logs\           │ Scanning logs (auto-created)               │
+└─────────────────────────────────────────────────────────────┘
+
+═══════════════════════════════════════════════════════════════════
+
+🎯 HOW TO USE:
+═══════════════
+
+STEP 1: Read documentation
+  └─ Start with: Documentation\00_START_HERE.txt
+  └─ Or quick: Documentation\QUICK_RUN.txt
+
+STEP 2: Run DiskCleaner.ps1
+  ├─ Open File Explorer
+  ├─ Navigate to C:\DiskCleaner_Tool\
+  ├─ Right-click DiskCleaner.ps1
+  ├─ Click "Run with PowerShell"
+  └─ Follow menu instructions
+
+STEP 3: Check results
+  └─ See freed disk space
+  └─ View logs if needed: Logs\cleaner_YYYYMMDD.log
+
+═══════════════════════════════════════════════════════════════════
+
+📊 FILE SIZES:
+═══════════════
+
+Total folder size: ~85 KB
+
+Breakdown:
+  ├─ DiskCleaner.ps1: 28 KB
+  ├─ Documentation: 48 KB
+  ├─ Backup: 12 KB
+  └─ Other: 1 KB
+
+Very compact! All tools fit in one small folder.
+
+═══════════════════════════════════════════════════════════════════
+
+🎓 RECOMMENDED READING ORDER:
+══════════════════════════════
+
+FOR BEGINNERS:
+  1. QUICK_RUN.txt (2 min)
+  2. Run DiskCleaner.ps1
+  3. Select menu [4]
+  4. Done!
+
+FOR CAREFUL USERS:
+  1. 00_START_HERE.txt (10 min)
+  2. QUICK_RUN.txt (2 min)
+  3. Run with menu [1] + [P] (dry-run)
+  4. Review preview
+  5. Run with menu [D] (delete)
+
+FOR ADVANCED USERS:
+  1. DISK_CLEANER_GUIDE.md (10 min)
+  2. Run with custom selections
+  3. Use all features
+  4. Customize if needed
+
+═══════════════════════════════════════════════════════════════════
+
+✅ FEATURES:
+═════════════
+
+✓ Single folder with everything
+✓ No installation needed
+✓ No external dependencies
+✓ Auto admin elevation
+✓ Detailed documentation
+✓ Backup alternatives
+✓ Logging system
+✓ Professional structure
+
+═══════════════════════════════════════════════════════════════════
+
+📍 OLD LOCATION (MOVED):
+═════════════════════════
+
+OLD: C:\Users\DELL\
+NEW: C:\DiskCleaner_Tool\
+
+Files moved:
+  ✓ DiskCleaner.ps1
+  ✓ DISK_CLEANER_README.txt
+  ✓ DISK_CLEANER_GUIDE.md
+  ✓ CARA_MENJALANKAN.txt
+  ✓ QUICK_RUN.txt
+  ✓ 00_START_HERE.txt
+  ✓ cleanup_disk.ps1
+  ✓ cleanup_disk.bat
+
+═══════════════════════════════════════════════════════════════════
+
+🎉 EVERYTHING READY!
+
+Just navigate to: C:\DiskCleaner_Tool\
+And run: DiskCleaner.ps1
+
+═══════════════════════════════════════════════════════════════════

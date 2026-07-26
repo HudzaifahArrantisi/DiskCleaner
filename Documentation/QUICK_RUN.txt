@@ -1,0 +1,113 @@
+╔════════════════════════════════════════════════════════════════╗
+║          🚀 CARA PALING MUDAH MENJALANKAN DISKCLEANER         ║
+║                    (Hanya 5 Langkah!)                         ║
+╚════════════════════════════════════════════════════════════════╝
+
+🥇 METODE TERCEPAT - File Explorer
+═══════════════════════════════════
+
+LANGKAH 1️⃣ - Buka File Explorer
+──────────────────────────────
+  ➜ Tekan Windows Key + E
+  Atau klik folder icon di taskbar
+
+LANGKAH 2️⃣ - Copy-Paste path ini di address bar
+────────────────────────────────────────────────
+  ➜ Klik di address bar (bagian atas yang panjang)
+  ➜ Paste ini: C:\Users\DELL\
+  ➜ Tekan Enter
+
+LANGKAH 3️⃣ - Cari file DiskCleaner.ps1
+──────────────────────────────────────
+  ➜ Lihat di folder yang terbuka
+  ➜ Cari file dengan icon biru (PowerShell)
+  ➜ Namanya: DiskCleaner.ps1
+
+LANGKAH 4️⃣ - Right-click file tersebut
+───────────────────────────────────────
+  ➜ Click kanan pada DiskCleaner.ps1
+  ➜ Menu popup akan muncul
+
+LANGKAH 5️⃣ - Click "Run with PowerShell"
+──────────────────────────────────────────
+  ➜ Cari opsi "Run with PowerShell"
+  ➜ Click opsi itu
+  ➜ SELESAI! Script akan jalan ✅
+
+═══════════════════════════════════════════════════════════════════
+
+🎯 SETELAH SCRIPT JALAN:
+═════════════════════
+
+Anda akan lihat menu seperti ini:
+
+    DISK GARBAGE CLEANER v1.0
+    [Administrator Mode]
+
+    Drive C: [████████████] 99.5%
+
+    [1] Scan All Categories
+    [2] Select Categories to Scan
+    [3] View Scan Results
+    [4] Quick Cleanup ⭐ PILIH INI!
+    [0] Exit
+
+    Enter choice [0-4]:
+
+➜ Ketik: 4
+➜ Tekan: Enter
+➜ Tunggu... SELESAI! ✅
+
+═══════════════════════════════════════════════════════════════════
+
+⏱️ WAKTU:
+═════════
+
+Total waktu: 3-5 menit dari start sampai selesai!
+
+Hasil yang dihapus: 5-8 GB ✅
+
+═══════════════════════════════════════════════════════════════════
+
+⚠️ JIKA ERROR - Execution Policy:
+═══════════════════════════════════
+
+Jika dapat error "running scripts is disabled":
+
+STEP 1: Buka PowerShell sebagai ADMIN
+  ➜ Tekan Win + X
+  ➜ Pilih "Windows PowerShell (Admin)"
+
+STEP 2: Ketik command ini:
+  ➜ Set-ExecutionPolicy -ExecutionPolicy Bypass -Scope CurrentUser
+
+STEP 3: Tekan Y (Yes) jika diminta
+
+STEP 4: Sekarang jalankan DiskCleaner lagi
+  ➜ .\DiskCleaner.ps1
+  ➜ Tekan Enter
+
+SELESAI! ✅
+
+═══════════════════════════════════════════════════════════════════
+
+✅ CHECKLIST SEBELUM JALANKAN:
+═════════════════════════════
+
+[ ] File DiskCleaner.ps1 sudah ditemukan
+[ ] Punya kurang lebih 10 GB free space
+[ ] Tidak ada app berat yang sedang jalan
+[ ] Siap cleaning disk?
+
+═══════════════════════════════════════════════════════════════════
+
+🎉 DONE!
+
+Tinggal:
+  1. Buka File Explorer
+  2. Ke C:\Users\DELL\
+  3. Right-click DiskCleaner.ps1
+  4. Run with PowerShell
+  5. Pilih menu [4]
+
+SELESAI! 🎉

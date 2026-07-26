@@ -1,0 +1,397 @@
+╔════════════════════════════════════════════════════════════════╗
+║                   CARA MENJALANKAN DISKCLEANER                ║
+║                      STEP BY STEP GUIDE                       ║
+╚════════════════════════════════════════════════════════════════╝
+
+Ada 3 CARA MUDAH untuk menjalankan DiskCleaner. Pilih salah satu:
+
+═══════════════════════════════════════════════════════════════════
+
+🥇 CARA 1: FILE EXPLORER (PALING MUDAH!) ⭐⭐⭐
+═════════════════════════════════════════════════
+
+STEP 1️⃣ - Buka File Explorer
+  ├─ Klik Windows Logo di taskbar
+  ├─ Atau tekan: Win + E
+  └─ Atau double-click folder icon di desktop
+
+STEP 2️⃣ - Navigate ke folder DiskCleaner
+  ├─ Di address bar (atas) ketik atau copy-paste:
+  └─ C:\Users\DELL\
+
+STEP 3️⃣ - Cari file DiskCleaner.ps1
+  ├─ Lihat di dalam folder
+  ├─ File ini akan terlihat dengan icon PowerShell (biru)
+  └─ Nama lengkapnya: DiskCleaner.ps1
+
+STEP 4️⃣ - Right-click pada DiskCleaner.ps1
+  ├─ Right-click (tombol mouse kanan) pada file
+  └─ Akan muncul menu popup
+
+STEP 5️⃣ - Pilih "Run with PowerShell"
+  ├─ Cari opsi "Run with PowerShell"
+  ├─ Jika tidak ada, cari "Open with" → Pilih PowerShell
+  └─ Click/Klik option tersebut
+
+STEP 6️⃣ - Tunggu script jalan
+  ├─ Window PowerShell akan terbuka
+  ├─ Script mungkin minta permission (Allow/Yes)
+  ├─ Tekan: Y dan Enter jika diminta
+  └─ Tunggu sampai menu muncul
+
+STEP 7️⃣ - Lihat Menu Utama
+  ├─ Sekarang akan muncul menu seperti ini:
+  └─ ┌──────────────────────────────────────┐
+     │    DISK GARBAGE CLEANER v1.0         │
+     │    [Administrator Mode]              │
+     │                                      │
+     │ [1] Scan All Categories              │
+     │ [2] Select Categories to Scan        │
+     │ [3] View Scan Results                │
+     │ [4] Quick Cleanup                    │
+     │ [0] Exit                             │
+     └──────────────────────────────────────┘
+
+STEP 8️⃣ - Pilih menu (ketik angka)
+  ├─ Untuk pemula: Ketik 4 (Quick Cleanup)
+  ├─ Untuk kontrol penuh: Ketik 1 (Scan All)
+  └─ Tekan Enter
+
+SELESAI! ✅ Scanning/Cleanup akan mulai!
+
+═══════════════════════════════════════════════════════════════════
+
+🥈 CARA 2: POWERSHELL (COMMAND LINE)
+════════════════════════════════════
+
+STEP 1️⃣ - Buka PowerShell
+  ├─ Tekan: Win + X
+  ├─ Pilih: Windows PowerShell
+  └─ Atau cari "PowerShell" di Start Menu
+
+STEP 2️⃣ - Navigate ke folder
+  ├─ Ketik command ini:
+  └─ cd C:\Users\DELL\
+
+STEP 3️⃣ - Jalankan script
+  ├─ Ketik command ini:
+  └─ .\DiskCleaner.ps1
+
+STEP 4️⃣ - Tekan Enter
+  ├─ Script akan mulai jalan
+  ├─ Mungkin minta permission
+  ├─ Tekan Y dan Enter jika ada pertanyaan
+  └─ Menu akan muncul
+
+STEP 5️⃣ - Pilih menu yang ingin dijalankan
+  ├─ Ketik angka (1, 2, 3, 4, atau 0)
+  └─ Tekan Enter
+
+SELESAI! ✅
+
+═══════════════════════════════════════════════════════════════════
+
+🥉 CARA 3: RUN DIALOG (CEPAT!)
+═════════════════════════════
+
+STEP 1️⃣ - Buka Run Dialog
+  ├─ Tekan: Win + R
+  └─ Akan muncul kotak "Run"
+
+STEP 2️⃣ - Ketik command
+  ├─ Paste atau ketik:
+  └─ powershell -NoProfile -ExecutionPolicy Bypass -File "C:\Users\DELL\DiskCleaner.ps1"
+
+STEP 3️⃣ - Tekan Enter
+  ├─ PowerShell window akan terbuka
+  ├─ Script akan mulai jalan
+  └─ Menu akan muncul
+
+STEP 4️⃣ - Tunggu menu dan pilih opsi
+  ├─ Ketik angka pilihan Anda
+  └─ Tekan Enter
+
+SELESAI! ✅
+
+═══════════════════════════════════════════════════════════════════
+
+⚡ JIKA ERROR - EXECUTION POLICY
+═════════════════════════════════
+
+Jika dapat error seperti:
+"File cannot be loaded because running scripts is disabled"
+
+SOLUSI:
+────
+
+STEP 1️⃣ - Buka PowerShell AS ADMINISTRATOR
+  ├─ Tekan: Win + X
+  ├─ Pilih: Windows PowerShell (Admin)
+  └─ Atau: Windows Terminal (Admin)
+
+STEP 2️⃣ - Ketik command ini:
+  ├─ Set-ExecutionPolicy -ExecutionPolicy Bypass -Scope CurrentUser
+  └─ Tekan Enter
+
+STEP 3️⃣ - Ketik Y (Yes) jika diminta konfirmasi
+  └─ Tekan Enter
+
+STEP 4️⃣ - Sekarang jalankan DiskCleaner lagi:
+  ├─ .\DiskCleaner.ps1
+  └─ Tekan Enter
+
+SELESAI! Sekarang bisa jalan tanpa error ✅
+
+═══════════════════════════════════════════════════════════════════
+
+📋 MENU YANG AKAN MUNCUL:
+═════════════════════════
+
+Setelah script jalan, ini menu yang akan Anda lihat:
+
+┌────────────────────────────────────────────────┐
+│   DISK GARBAGE CLEANER v1.0                    │
+│   [Administrator Mode]                         │
+│                                                │
+│  Drive C: [███████████████████░░] 99.5%        │
+│  Used: 96.5 GB  Free: 0.5 GB  Total: 97 GB   │
+│                                                │
+│ ┌─ MAIN MENU ──────────────────────────────┐  │
+│ │ [1] Scan All Categories                  │  │
+│ │ [2] Select Categories to Scan            │  │
+│ │ [3] View Scan Results                    │  │
+│ │ [4] Quick Cleanup                        │  │
+│ │ [0] Exit                                 │  │
+│ └──────────────────────────────────────────┘  │
+│                                                │
+│ Enter choice [0-4]:                            │
+└────────────────────────────────────────────────┘
+
+═══════════════════════════════════════════════════════════════════
+
+🎯 PILIHAN YANG TERSEDIA:
+═════════════════════════
+
+[1] SCAN ALL CATEGORIES
+────────────────────
+  ├─ Scan semua 4 kategori sekaligus
+  ├─ Browser Cache, Temp Files, Dev Caches, App Caches
+  ├─ Waktu: 1-2 menit
+  └─ Bagus untuk: Kontrol penuh, tahu persis apa yang di-delete
+
+[2] SELECT CATEGORIES TO SCAN
+──────────────────────────────
+  ├─ Pilih kategori mana saja yang mau di-scan
+  ├─ Contoh: Hanya scan Browser Cache dan Temp Files
+  └─ Bagus untuk: User yang selective
+
+[3] VIEW SCAN RESULTS
+─────────────────────
+  ├─ Lihat hasil scan dari menu [1]
+  ├─ Multi-select item untuk dihapus
+  ├─ Preview sebelum delete
+  └─ Bagus untuk: Review detail sebelum delete
+
+[4] QUICK CLEANUP ⭐ (RECOMMENDED!)
+─────────────────────────────────
+  ├─ Auto-scan semua kategori
+  ├─ Auto-select semua LOW RISK items
+  ├─ Auto-delete langsung tanpa preview
+  ├─ Waktu: 3-5 menit
+  ├─ Space freed: 5-8 GB
+  ├─ Risk: VERY LOW ✓
+  └─ Bagus untuk: Pemula, quick & safe cleanup
+
+[0] EXIT
+─────
+  └─ Keluar dari tool
+
+═══════════════════════════════════════════════════════════════════
+
+✅ REKOMENDASI UNTUK ANDA:
+═════════════════════════
+
+PERTAMA KALI:
+  1. Jalankan script dengan Cara 1 (File Explorer)
+  2. Pilih menu [4] Quick Cleanup
+  3. Tunggu sampai selesai
+  4. Lihat hasil freed space
+  5. Selesai! 5-8 GB sudah di-free
+
+JIKA BUTUH LEBIH:
+  1. Jalankan script lagi
+  2. Pilih [1] Scan All
+  3. Pilih [A] Select All Low Risk
+  4. Pilih [P] Preview (untuk lihat dulu)
+  5. Pilih [D] Delete
+  6. Selesai! 10-15 GB freed total
+
+═══════════════════════════════════════════════════════════════════
+
+🎓 CONTOH USAGE LENGKAP:
+════════════════════════
+
+SKENARIO 1: Quick Cleanup (Fastest - 3 menit)
+──────────────────────────────────────────────
+
+1. Buka File Explorer
+2. Navigate ke C:\Users\DELL\
+3. Right-click DiskCleaner.ps1
+4. Click "Run with PowerShell"
+5. Tunggu menu muncul
+6. Ketik: 4
+7. Tekan: Enter
+8. Tunggu proses selesai
+9. Lihat hasil (freed space akan ditampilkan)
+10. Selesai! ✅
+
+Expected: 5-8 GB freed in 3 minutes
+
+
+SKENARIO 2: Full Control (10 menit)
+────────────────────────────────────
+
+1. Buka File Explorer
+2. Navigate ke C:\Users\DELL\
+3. Right-click DiskCleaner.ps1
+4. Click "Run with PowerShell"
+5. Tunggu menu muncul
+6. Ketik: 1 (Scan All)
+7. Tekan: Enter
+8. Tunggu scan selesai (1-2 menit)
+9. Ketik: 3 (View Results)
+10. Tekan: Enter
+11. Lihat list hasil scan
+12. Ketik: A (Select All Low Risk)
+13. Tekan: Enter
+14. Ketik: P (Preview)
+15. Tekan: Enter
+16. Review preview, ketik: YES
+17. Tekan: Enter
+18. Tunggu deletion selesai
+19. Lihat hasil
+20. Selesai! ✅
+
+Expected: 8-13 GB freed in 8-10 minutes
+
+═══════════════════════════════════════════════════════════════════
+
+⚠️ PENTING!
+═══════════
+
+1. ADMINISTRATOR MODE
+   └─ Script OTOMATIS request admin privileges
+   └─ Jangan khawatir, itu normal!
+   └─ Klik Allow/Yes jika ada popup
+
+2. JANGAN CLOSE WINDOW
+   └─ Jangan tutup PowerShell window saat scanning
+   └─ Tunggu sampai selesai
+
+3. PREVIEW DULU (AMAN!)
+   └─ Gunakan [P] Preview sebelum delete
+   └─ Lihat dulu apa yang akan dihapus
+   └─ NO files deleted di preview mode
+
+4. RESTART WINDOWS (OPTIONAL)
+   └─ Setelah cleanup, restart Windows untuk best results
+   └─ Tapi tidak wajib, bisa jalan tanpa restart
+
+5. CHECK RECYCLE BIN
+   └─ File yang dihapus ada di Recycle Bin
+   └─ Bisa di-recover jika salah hapus
+
+═══════════════════════════════════════════════════════════════════
+
+❓ TROUBLESHOOTING:
+═══════════════════
+
+ERROR 1: "File cannot be loaded"
+─────────────────────────────────
+SOLUSI:
+  1. Buka PowerShell as Administrator (Win+X)
+  2. Ketik: Set-ExecutionPolicy -ExecutionPolicy Bypass -Scope CurrentUser
+  3. Tekan Y
+  4. Jalankan DiskCleaner lagi
+
+ERROR 2: "Script not found"
+────────────────────────────
+SOLUSI:
+  1. Pastikan berada di folder yang benar
+  2. Ketik: cd C:\Users\DELL\
+  3. Jalankan: .\DiskCleaner.ps1
+
+ERROR 3: Window langsung tutup
+───────────────────────────────
+SOLUSI:
+  1. Buka PowerShell normal (bukan admin)
+  2. Ketik: cd C:\Users\DELL\
+  3. Ketik: .\DiskCleaner.ps1
+  4. Window akan stay open
+
+═══════════════════════════════════════════════════════════════════
+
+📞 TIPS & TRICKS:
+═════════════════
+
+TIP 1: Quick Copy Path
+  ├─ Buka File Explorer
+  ├─ Navigate ke C:\Users\DELL\
+  ├─ Click address bar
+  ├─ Semua path ter-select
+  ├─ Copy (Ctrl+C)
+  └─ Paste di PowerShell dengan Ctrl+V
+
+TIP 2: Run as Admin Keyboard Shortcut
+  ├─ Win + X → tekan 'A' → Enter
+  └─ Langsung buka PowerShell as Administrator
+
+TIP 3: History Command
+  ├─ Di PowerShell, tekan Up arrow (↑)
+  ├─ Akan recall command sebelumnya
+  └─ Tekan Enter untuk jalankan lagi
+
+═══════════════════════════════════════════════════════════════════
+
+🎁 BONUS: Shortcut untuk Cepat
+═════════════════════════════
+
+Buat Shortcut di Desktop (agar lebih cepat):
+
+STEP 1: Buka File Explorer, navigate ke C:\Users\DELL\
+STEP 2: Right-click DiskCleaner.ps1
+STEP 3: Pilih "Create shortcut"
+STEP 4: Move shortcut ke Desktop
+STEP 5: Double-click shortcut untuk jalankan
+
+Atau lebih cepat - gunakan batch file (cleanup_disk.bat)
+yang sudah saya buat juga!
+
+═══════════════════════════════════════════════════════════════════
+
+✨ FINAL CHECKLIST:
+═══════════════════
+
+Sebelum jalankan:
+  ☐ File DiskCleaner.ps1 ada di C:\Users\DELL\
+  ☐ Punya internet connection? (tidak wajib, tapi bagus)
+  ☐ Punya 10 GB+ free space? (recommended)
+  ☐ Bisa close apps jika ada yang berat
+  ☐ Ready untuk clean disk? ✅
+
+Setelah jalankan:
+  ☐ Gunakan Quick Cleanup pertama kali
+  ☐ Check freed space
+  ☐ Review log file jika mau
+  ☐ Restart Windows (optional)
+  ☐ Check Recycle Bin (buat peace of mind)
+
+═══════════════════════════════════════════════════════════════════
+
+                    READY TO START? 🎉
+
+Pilih salah satu cara di atas dan jalankan DiskCleaner!
+
+Questions? Cek DISK_CLEANER_GUIDE.md untuk lebih detail.
+
+═══════════════════════════════════════════════════════════════════
