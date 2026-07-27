@@ -11,10 +11,10 @@ LANGKAH 1️⃣ - Buka File Explorer
   ➜ Tekan Windows Key + E
   Atau klik folder icon di taskbar
 
-LANGKAH 2️⃣ - Copy-Paste path ini di address bar
-────────────────────────────────────────────────
+LANGKAH 2️⃣ - Navigate ke Folder Tool
+─────────────────────────────────────
   ➜ Klik di address bar (bagian atas yang panjang)
-  ➜ Paste ini: C:\Users\DELL\
+  ➜ Paste ini: C:\DiskCleaner_Tool\
   ➜ Tekan Enter
 
 LANGKAH 3️⃣ - Cari file DiskCleaner.ps1
@@ -39,23 +39,26 @@ LANGKAH 5️⃣ - Click "Run with PowerShell"
 🎯 SETELAH SCRIPT JALAN:
 ═════════════════════
 
-Anda akan lihat menu seperti ini:
+Anda akan lihat menu sederhana seperti ini:
 
-    DISK GARBAGE CLEANER v1.0
+    DISK GARBAGE CLEANER v1.3.0
     [Administrator Mode]
 
     Drive C: [████████████] 99.5%
 
-    [1] Scan All Categories
-    [2] Select Categories to Scan
-    [3] View Scan Results
-    [4] Quick Cleanup ⭐ PILIH INI!
-    [0] Exit
+    ┌─── MENU UTAMA ────────────────────────────────────┐
+    │ [1] Pembersihan Cepat & Aman (Hanya Cache Aman)    │
+    │ [2] Pembersihan Mendalam (Termasuk Dev & Project)  │
+    │ [3] Analisis Disk (Cari File Besar & Diagram)      │
+    │ [0] Keluar Aplikasi                                │
+    └────────────────────────────────────────────────────┘
 
-    Enter choice [0-4]:
+    Pilih menu [0-3]:
 
-➜ Ketik: 4
+➜ Ketik: 1  (Untuk pembersihan cepat & paling aman)
 ➜ Tekan: Enter
+➜ Script akan memindai drive Anda dan menampilkan daftar file sampah yang ditemukan.
+➜ Ketik: Y (Ya) untuk mengonfirmasi penghapusan, lalu tekan Enter.
 ➜ Tunggu... SELESAI! ✅
 
 ═══════════════════════════════════════════════════════════════════
@@ -63,9 +66,9 @@ Anda akan lihat menu seperti ini:
 ⏱️ WAKTU:
 ═════════
 
-Total waktu: 3-5 menit dari start sampai selesai!
+Total waktu: 1-2 menit dari start sampai selesai!
 
-Hasil yang dihapus: 5-8 GB ✅
+Hasil yang dihapus: 5-8 GB+ ✅
 
 ═══════════════════════════════════════════════════════════════════
 
@@ -84,6 +87,7 @@ STEP 2: Ketik command ini:
 STEP 3: Tekan Y (Yes) jika diminta
 
 STEP 4: Sekarang jalankan DiskCleaner lagi
+  ➜ cd C:\DiskCleaner_Tool\
   ➜ .\DiskCleaner.ps1
   ➜ Tekan Enter
 
@@ -105,9 +109,9 @@ SELESAI! ✅
 
 Tinggal:
   1. Buka File Explorer
-  2. Ke C:\Users\DELL\
+  2. Ke C:\DiskCleaner_Tool\
   3. Right-click DiskCleaner.ps1
   4. Run with PowerShell
-  5. Pilih menu [4]
+  5. Pilih menu [1] lalu ketik Y
 
 SELESAI! 🎉

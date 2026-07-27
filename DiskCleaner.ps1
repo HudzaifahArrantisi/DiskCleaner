@@ -1,4 +1,4 @@
-# ============================================================
+﻿# ============================================================
 # DISK GARBAGE CLEANER v1.2.5
 # Consolidated Interactive Cleaner dengan Dry-run, Logging, Safety Rating & Analysis
 # Requires: Administrator privileges (auto-elevates)
@@ -12,7 +12,7 @@ param()
 # 1. AUTO ADMIN ELEVATION
 # ============================================================
 if (-not ([Security.Principal.WindowsPrincipal][Security.Principal.WindowsIdentity]::GetCurrent()).IsInRole([Security.Principal.WindowsBuiltInRole]::Administrator)) {
-    Write-Host "⚠️  Elevating to Administrator..." -ForegroundColor Yellow
+    Write-Host "[!]  Elevating to Administrator..." -ForegroundColor Yellow
     $scriptPath = $MyInvocation.MyCommand.Path
     if (-not $scriptPath) { $scriptPath = $PSCommandPath }
     if (-not $scriptPath) { $scriptPath = $args[0] }
@@ -90,9 +90,9 @@ function Get-SafetyRating {
     $medium = @("npm", "pip", "yarn", "pnpm", "nuget", "composer", "maven", "gradle", "go_modules", "platformio",
                 "flutter", "flutter_build", "vs_binobj", "jetbrains_cache", "ide_cache", "vs_extensions", "bun", "gemini", "canva", "android_sdk")
 
-    if ($Type -in $low) { return @{ Risk = "LOW"; Emoji = "🟢"; Order = 1 } }
-    elseif ($Type -in $medium) { return @{ Risk = "MEDIUM"; Emoji = "🟡"; Order = 2 } }
-    else { return @{ Risk = "HIGH"; Emoji = "🔴"; Order = 3 } }
+    if ($Type -in $low) { return @{ Risk = "LOW"; Emoji = "[L]"; Order = 1 } }
+    elseif ($Type -in $medium) { return @{ Risk = "MEDIUM"; Emoji = "[M]"; Order = 2 } }
+    else { return @{ Risk = "HIGH"; Emoji = "[H]"; Order = 3 } }
 }
 
 function Resolve-WildcardPath {
@@ -139,7 +139,7 @@ function Show-ProgressBar {
     $percent = [math]::Round(($Current / $Total) * 100)
     $filled = [math]::Round($percent / 5)
     $empty = 20 - $filled
-    $bar = "[" + "█" * $filled + "░" * $empty + "]"
+    $bar = "[" + "�" * $filled + "�" * $empty + "]"
     Write-Host "`r$bar $percent% " -NoNewline
 }
 
@@ -149,10 +149,10 @@ function Show-ProgressBar {
 
 function Show-Header {
     Clear-Host
-    Write-Host "╔════════════════════════════════════════════════════╗" -ForegroundColor Cyan
-    Write-Host "║         DISK GARBAGE CLEANER v1.2.5                ║" -ForegroundColor Cyan
-    Write-Host "║              [Administrator Mode]                  ║" -ForegroundColor Cyan
-    Write-Host "╚════════════════════════════════════════════════════╝" -ForegroundColor Cyan
+    Write-Host "+----------------------------------------------------+" -ForegroundColor Cyan
+    Write-Host "�         DISK GARBAGE CLEANER v1.2.5                �" -ForegroundColor Cyan
+    Write-Host "�              [Administrator Mode]                  �" -ForegroundColor Cyan
+    Write-Host "+----------------------------------------------------+" -ForegroundColor Cyan
     Write-Host ""
 
     $disk = Get-DiskStatus
@@ -160,7 +160,7 @@ function Show-Header {
         $percent = $disk.PercentFull
         $fillCount = [math]::Round($percent / 5)
         $emptyCount = 20 - $fillCount
-        $bar = "█" * $fillCount + "░" * $emptyCount
+        $bar = "�" * $fillCount + "�" * $emptyCount
 
         $color = if ($percent -gt 90) { "Red" } elseif ($percent -gt 80) { "Yellow" } else { "Green" }
         Write-Host "Drive C: [$bar] $($percent)% " -ForegroundColor $color
@@ -171,27 +171,27 @@ function Show-Header {
 
 function Show-MainMenu {
     Show-Header
-    Write-Host "┌─── MAIN MENU ─────────────────────────────────────┐" -ForegroundColor Cyan
-    Write-Host "│ [1] Scan All Categories                            │" -ForegroundColor Cyan
-    Write-Host "│ [2] Select Categories to Scan                      │" -ForegroundColor Cyan
-    Write-Host "│ [3] View Scan Results & Delete                     │" -ForegroundColor Cyan
-    Write-Host "│ [4] Quick Cleanup (Auto-select Low Risk Caches)    │" -ForegroundColor Cyan
-    Write-Host "│ [5] Disk Space Analysis (Large Files Scanner)      │" -ForegroundColor Cyan
-    Write-Host "│ [6] Disk Space Category Breakdown Chart            │" -ForegroundColor Cyan
-    Write-Host "│ [0] Exit                                           │" -ForegroundColor Cyan
-    Write-Host "└────────────────────────────────────────────────────┘" -ForegroundColor Cyan
+    Write-Host "+--- MAIN MENU -------------------------------------+" -ForegroundColor Cyan
+    Write-Host "� [1] Scan All Categories                            �" -ForegroundColor Cyan
+    Write-Host "� [2] Select Categories to Scan                      �" -ForegroundColor Cyan
+    Write-Host "� [3] View Scan Results & Delete                     �" -ForegroundColor Cyan
+    Write-Host "� [4] Quick Cleanup (Auto-select Low Risk Caches)    �" -ForegroundColor Cyan
+    Write-Host "� [5] Disk Space Analysis (Large Files Scanner)      �" -ForegroundColor Cyan
+    Write-Host "� [6] Disk Space Category Breakdown Chart            �" -ForegroundColor Cyan
+    Write-Host "� [0] Exit                                           �" -ForegroundColor Cyan
+    Write-Host "+----------------------------------------------------+" -ForegroundColor Cyan
     Write-Host ""
 }
 
 function Show-CategoryMenu {
-    Write-Host "┌─── SELECT CATEGORIES ─────────────────────────────┐" -ForegroundColor Cyan
-    Write-Host "│ [1] Browser Cache (Chrome, Edge, Firefox, Brave)   │" -ForegroundColor Cyan
-    Write-Host "│ [2] Windows Temp, SoftwareDistribution & Recycle   │" -ForegroundColor Cyan
-    Write-Host "│ [3] Dev Caches (npm, pip, nuget, maven, VS build)  │" -ForegroundColor Cyan
-    Write-Host "│ [4] App Caches (VS Code, JetBrains, Slack, Teams)  │" -ForegroundColor Cyan
-    Write-Host "│ [9] Scan All Selected                              │" -ForegroundColor Cyan
-    Write-Host "│ [0] Back to Main Menu                              │" -ForegroundColor Cyan
-    Write-Host "└────────────────────────────────────────────────────┘" -ForegroundColor Cyan
+    Write-Host "+---------------------------------------------------+" -ForegroundColor Cyan
+    Write-Host "� [1] Browser Cache (Chrome, Edge, Firefox, Brave)   �" -ForegroundColor Cyan
+    Write-Host "� [2] Windows Temp, SoftwareDistribution & Recycle   �" -ForegroundColor Cyan
+    Write-Host "� [3] Dev Caches (npm, pip, nuget, maven, VS build)  �" -ForegroundColor Cyan
+    Write-Host "� [4] App Caches (VS Code, JetBrains, Slack, Teams)  �" -ForegroundColor Cyan
+    Write-Host "� [9] Scan All Selected                              �" -ForegroundColor Cyan
+    Write-Host "� [0] Back to Main Menu                              �" -ForegroundColor Cyan
+    Write-Host "+----------------------------------------------------+" -ForegroundColor Cyan
     Write-Host ""
     Write-Host "Enter choices (comma-separated, e.g., '1,2,3'):"
 }
@@ -239,14 +239,14 @@ function Scan-BrowserCache {
                     Type = $browser.Type
                     Selected = $false
                 }
-                Write-Host "  ✓ $itemName: $(Format-Size ($size * 1MB))" -ForegroundColor Green
+                Write-Host "  ? ${itemName}: $(Format-Size ($size * 1MB))" -ForegroundColor Green
             }
         }
     }
 }
 
 function Scan-TempFiles {
-    Write-Host "Scanning Temp & System Files..." -ForegroundColor Yellow
+    Write-Host "Scanning Temp and System Files..." -ForegroundColor Yellow
     $category = "Temp Files"
 
     $temps = @(
@@ -276,7 +276,7 @@ function Scan-TempFiles {
                     Type = $temp.Type
                     Selected = $false
                 }
-                Write-Host "  ✓ $($temp.Name): $(Format-Size ($size * 1MB))" -ForegroundColor Green
+                Write-Host "  * $($temp.Name): $(Format-Size ($size * 1MB))" -ForegroundColor Green
             }
         }
     }
@@ -294,7 +294,7 @@ function Scan-TempFiles {
             $script:ScanResults += @{
                 No = $script:ScanResults.Count + 1
                 Category = $category
-                Item = "Recycle Bin ($recycleCount items)"
+                Item = "Recycle Bin ($($recycleCount) items)"
                 Path = "::{645FF040-5081-101B-9F08-00AA002F954E}"
                 SizeMB = $recycleMB
                 SizeGB = [math]::Round($recycleMB / 1024, 2)
@@ -303,10 +303,10 @@ function Scan-TempFiles {
                 Type = "recycle"
                 Selected = $false
             }
-            Write-Host "  ✓ Recycle Bin ($recycleCount items): $(Format-Size ($recycleSize))" -ForegroundColor Green
+            Write-Host "  * Recycle Bin ($($recycleCount) items): $(Format-Size ($recycleSize))" -ForegroundColor Green
         }
     } catch {
-        Write-Host "  ⚠️  Could not scan Recycle Bin" -ForegroundColor Yellow
+        Write-Host "  ??  Could not scan Recycle Bin" -ForegroundColor Yellow
     }
 }
 
@@ -354,7 +354,7 @@ function Scan-DevCaches {
                     Type = $cache.Type
                     Selected = $false
                 }
-                Write-Host "  ✓ $($cache.Name): $(Format-Size ($size * 1MB))" -ForegroundColor Green
+                Write-Host "  * $($cache.Name): $(Format-Size ($size * 1MB))" -ForegroundColor Green
             }
         }
     }
@@ -378,7 +378,7 @@ function Scan-DevCaches {
                 Type = "gradle"
                 Selected = $false
             }
-            Write-Host "  ✓ Android Studio Cache ($folderName): $(Format-Size ($size * 1MB))" -ForegroundColor Green
+            Write-Host "  ? Android Studio Cache ($folderName): $(Format-Size ($size * 1MB))" -ForegroundColor Green
         }
     }
 
@@ -412,7 +412,7 @@ function Scan-DevCaches {
                     Type = "vs_binobj"
                     Selected = $false
                 }
-                Write-Host "  ✓ VS Build Artifacts - $($proj.Name) ($foldersList): $(Format-Size ($totalBinObj * 1MB))" -ForegroundColor Green
+                Write-Host "  * VS Build Artifacts - $($proj.Name) ($foldersList): $(Format-Size ($totalBinObj * 1MB))" -ForegroundColor Green
             }
         }
     }
@@ -439,7 +439,7 @@ function Scan-DevCaches {
                     Type = "flutter_build"
                     Selected = $false
                 }
-                Write-Host "  ✓ Flutter Build - $($proj.Name): $(Format-Size ($sz * 1MB))" -ForegroundColor Green
+                Write-Host "  * Flutter Build - $($proj.Name): $(Format-Size ($sz * 1MB))" -ForegroundColor Green
             }
         }
     }
@@ -471,7 +471,7 @@ function Scan-DevCaches {
                             Type = "android_sdk"
                             Selected = $false
                         }
-                        Write-Host "  ✓ Android SDK Old Build-Tools v$($vDir.Name): $(Format-Size ($sz * 1MB))" -ForegroundColor Green
+                        Write-Host "  * Android SDK Old Build-Tools v$($vDir.Name): $(Format-Size ($sz * 1MB))" -ForegroundColor Green
                     }
                 }
             }
@@ -499,7 +499,7 @@ function Scan-DevCaches {
                             Type = "android_sdk"
                             Selected = $false
                         }
-                        Write-Host "  ✓ Android SDK Old Platform $($pDir.Name): $(Format-Size ($sz * 1MB))" -ForegroundColor Green
+                        Write-Host "  * Android SDK Old Platform $($pDir.Name): $(Format-Size ($sz * 1MB))" -ForegroundColor Green
                     }
                 }
             }
@@ -550,7 +550,7 @@ function Scan-AppCaches {
                     Type = $app.Type
                     Selected = $false
                 }
-                Write-Host "  ✓ $($app.Name): $(Format-Size ($size * 1MB))" -ForegroundColor Green
+                Write-Host "  * $($app.Name): $(Format-Size ($size * 1MB))" -ForegroundColor Green
             }
         }
     }
@@ -578,7 +578,7 @@ function Scan-AppCaches {
                             Type = "jetbrains_cache"
                             Selected = $false
                         }
-                        Write-Host "  ✓ JetBrains $($p.Name) - $sub: $(Format-Size ($sz * 1MB))" -ForegroundColor Green
+                        Write-Host "  * JetBrains $($p.Name) - ${sub}: $(Format-Size ($sz * 1MB))" -ForegroundColor Green
                     }
                 }
                 $logPath = Join-Path $p.FullName "log"
@@ -597,7 +597,7 @@ function Scan-AppCaches {
                         Type = "jetbrains_cache"
                         Selected = $false
                     }
-                    Write-Host "  ✓ JetBrains $($p.Name) - logs: $(Format-Size ($sz * 1MB))" -ForegroundColor Green
+                    Write-Host "  * JetBrains $($p.Name) - logs: $(Format-Size ($sz * 1MB))" -ForegroundColor Green
                 }
             }
         }
@@ -762,7 +762,7 @@ function Show-ScanResults {
     Show-Header
 
     if ($script:ScanResults.Count -eq 0) {
-        Write-Host "❌ No items found to clean!" -ForegroundColor Yellow
+        Write-Host "? No items found to clean!" -ForegroundColor Yellow
         Write-Host ""
         Read-Host "Press Enter to continue"
         return
@@ -776,16 +776,16 @@ function Show-ScanResults {
         $script:ScanResults[$i].No = $i + 1
     }
 
-    Write-Host "┌─────────────────────────────────────────────────────────────────────┐" -ForegroundColor Cyan
-    Write-Host "│ SCAN RESULTS - Select items to delete (type numbers, e.g., '1 3 5')  │" -ForegroundColor Cyan
-    Write-Host "└─────────────────────────────────────────────────────────────────────┘" -ForegroundColor Cyan
+    Write-Host "+---------------------------------------------------------------------+" -ForegroundColor Cyan
+    Write-Host "� SCAN RESULTS - Select items to delete (type numbers, e.g., '1 3 5')  �" -ForegroundColor Cyan
+    Write-Host "+---------------------------------------------------------------------+" -ForegroundColor Cyan
     Write-Host ""
 
     Write-Host " # | Category             | Item                      | Size    | Risk" -ForegroundColor Cyan
-    Write-Host "───┼──────────────────────┼───────────────────────────┼─────────┼──────" -ForegroundColor Cyan
+    Write-Host "---+----------------------+---------------------------+---------+------" -ForegroundColor Cyan
 
     foreach ($item in $script:ScanResults) {
-        $checkbox = if ($item.Selected) { "✓" } else { " " }
+        $checkbox = if ($item.Selected) { "?" } else { " " }
         $catShort = $item.Category.Substring(0, [Math]::Min(20, $item.Category.Length)).PadRight(20)
 
         $itemDisplay = $item.Item
@@ -802,10 +802,10 @@ function Show-ScanResults {
     $allSize = ($script:ScanResults | Measure-Object -Property SizeGB -Sum).Sum
     Write-Host "TOTAL SELECTED: $($script:ScanResults | Where-Object { $_.Selected }).Count / $($script:ScanResults.Count) items | $([math]::Round($totalSelected, 2)) / $([math]::Round($allSize, 2)) GB" -ForegroundColor Cyan
     Write-Host ""
-    Write-Host "┌─ OPTIONS ──────────────────────────────────────────────────────────┐" -ForegroundColor Cyan
-    Write-Host "│ [A] Select All Low Risk   [B] Select All   [C] Clear Selection    │" -ForegroundColor Cyan
-    Write-Host "│ [P] Preview (Dry-run)     [D] Delete Now   [0] Back to Menu       │" -ForegroundColor Cyan
-    Write-Host "└────────────────────────────────────────────────────────────────────┘" -ForegroundColor Cyan
+    Write-Host "+- OPTIONS ----------------------------------------------------------+" -ForegroundColor Cyan
+    Write-Host "� [A] Select All Low Risk   [B] Select All   [C] Clear Selection    �" -ForegroundColor Cyan
+    Write-Host "� [P] Preview (Dry-run)     [D] Delete Now   [0] Back to Menu       �" -ForegroundColor Cyan
+    Write-Host "+--------------------------------------------------------------------+" -ForegroundColor Cyan
     Write-Host ""
 }
 
@@ -816,20 +816,20 @@ function Show-SelectionMenu {
         foreach ($item in $script:ScanResults | Where-Object { $_.Risk -eq "LOW" }) {
             $item.Selected = $true
         }
-        Write-Host "✓ Selected all LOW risk items" -ForegroundColor Green
+        Write-Host "? Selected all LOW risk items" -ForegroundColor Green
     }
     elseif ($choice -eq "B") {
         foreach ($item in $script:ScanResults) {
             $item.Selected = $true
         }
-        Write-Host "✓ Selected all items" -ForegroundColor Green
-        Write-Host "⚠️  Warning: Includes MEDIUM risk items!" -ForegroundColor Yellow
+        Write-Host "? Selected all items" -ForegroundColor Green
+        Write-Host "??  Warning: Includes MEDIUM risk items!" -ForegroundColor Yellow
     }
     elseif ($choice -eq "C") {
         foreach ($item in $script:ScanResults) {
             $item.Selected = $false
         }
-        Write-Host "✓ Cleared all selections" -ForegroundColor Gray
+        Write-Host "? Cleared all selections" -ForegroundColor Gray
     }
     elseif ($choice -eq "P") {
         Invoke-DryRun
@@ -838,7 +838,7 @@ function Show-SelectionMenu {
     elseif ($choice -eq "D") {
         $selectedCount = ($script:ScanResults | Where-Object { $_.Selected }).Count
         if ($selectedCount -eq 0) {
-            Write-Host "❌ No items selected!" -ForegroundColor Red
+            Write-Host "? No items selected!" -ForegroundColor Red
         }
         else {
             Remove-SelectedItems
@@ -856,7 +856,7 @@ function Show-SelectionMenu {
                 $script:ScanResults[$num - 1].Selected = -not $script:ScanResults[$num - 1].Selected
             }
         }
-        Write-Host "✓ Selection updated" -ForegroundColor Green
+        Write-Host "? Selection updated" -ForegroundColor Green
     }
 
     Read-Host "Press Enter to continue"
@@ -868,15 +868,15 @@ function Show-SelectionMenu {
 
 function Invoke-DryRun {
     Clear-Host
-    Write-Host "╔════════════════════════════════════════════════════╗" -ForegroundColor Yellow
-    Write-Host "║             DRY-RUN PREVIEW                         ║" -ForegroundColor Yellow
-    Write-Host "║        (NO FILES WILL BE DELETED)                   ║" -ForegroundColor Yellow
-    Write-Host "╚════════════════════════════════════════════════════╝" -ForegroundColor Yellow
+    Write-Host "+----------------------------------------------------+" -ForegroundColor Yellow
+    Write-Host "�             DRY-RUN PREVIEW                         �" -ForegroundColor Yellow
+    Write-Host "�        (NO FILES WILL BE DELETED)                   �" -ForegroundColor Yellow
+    Write-Host "+----------------------------------------------------+" -ForegroundColor Yellow
     Write-Host ""
 
     $selected = $script:ScanResults | Where-Object { $_.Selected }
     if ($selected.Count -eq 0) {
-        Write-Host "❌ No items selected!" -ForegroundColor Red
+        Write-Host "? No items selected!" -ForegroundColor Red
         Read-Host "Press Enter"
         return
     }
@@ -888,16 +888,16 @@ function Invoke-DryRun {
     Write-Host ""
 
     foreach ($item in $selected) {
-        Write-Host "  ✗ $($item.Item)" -ForegroundColor Red
+        Write-Host "  ? $($item.Item)" -ForegroundColor Red
         Write-Host "    Path: $($item.Path)" -ForegroundColor Gray
         Write-Host "    Size: $($item.SizeGB) GB  |  Risk: $($item.RiskEmoji) $($item.Risk)" -ForegroundColor Gray
         Write-Host ""
     }
 
-    Write-Host "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━" -ForegroundColor Yellow
+    Write-Host "????????????????????????????????????????????????" -ForegroundColor Yellow
     Write-Host "TOTAL: $totalItems items / $([math]::Round($totalSize, 2)) GB" -ForegroundColor Yellow
-    Write-Host "Status: 🟢 DRY-RUN (No files deleted yet)" -ForegroundColor Green
-    Write-Host "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━" -ForegroundColor Yellow
+    Write-Host "Status: ?? DRY-RUN (No files deleted yet)" -ForegroundColor Green
+    Write-Host "????????????????????????????????????????????????" -ForegroundColor Yellow
     Write-Host ""
     Write-Host "Type 'YES' to proceed with actual deletion, or 'NO' to cancel:"
     $confirm = (Read-Host).ToUpper()
@@ -907,7 +907,7 @@ function Invoke-DryRun {
         Remove-SelectedItems
     }
     else {
-        Write-Host "✓ Cancelled" -ForegroundColor Yellow
+        Write-Host "? Cancelled" -ForegroundColor Yellow
         Write-Log "User cancelled deletion"
     }
 
@@ -926,9 +926,9 @@ function Remove-SelectedItems {
     Write-Log "Starting deletion of $totalCount items / $([math]::Round($totalSize, 2)) GB" "INFO"
 
     Clear-Host
-    Write-Host "╔════════════════════════════════════════════════════╗" -ForegroundColor Red
-    Write-Host "║         DELETING ITEMS                              ║" -ForegroundColor Red
-    Write-Host "╚════════════════════════════════════════════════════╝" -ForegroundColor Red
+    Write-Host "+----------------------------------------------------+" -ForegroundColor Red
+    Write-Host "�         DELETING ITEMS                              �" -ForegroundColor Red
+    Write-Host "+----------------------------------------------------+" -ForegroundColor Red
     Write-Host ""
 
     $counter = 0
@@ -944,7 +944,7 @@ function Remove-SelectedItems {
             if ($item.Type -eq "recycle") {
                 $shell = New-Object -ComObject Shell.Application
                 $shell.NameSpace(0xa).Items() | ForEach-Object { $_.InvokeVerb("delete") }
-                Write-Host "`n  ✓ Recycle Bin emptied" -ForegroundColor Green
+                Write-Host "`n  ? Recycle Bin emptied" -ForegroundColor Green
                 Write-Log "DELETED: Recycle Bin" "SUCCESS"
                 $successCount++
             }
@@ -959,11 +959,11 @@ function Remove-SelectedItems {
                     }
                 }
                 if ($deletedAny) {
-                    Write-Host "`n  ✓ Deleted VS Build Folders for: $(Split-Path $projPath -Leaf)" -ForegroundColor Green
+                    Write-Host "`n  ? Deleted VS Build Folders for: $(Split-Path $projPath -Leaf)" -ForegroundColor Green
                     Write-Log "DELETED: VS Build Folders under $projPath" "SUCCESS"
                     $successCount++
                 } else {
-                    Write-Host "`n  ⚠️  No build folders found under $(Split-Path $projPath -Leaf)" -ForegroundColor Yellow
+                    Write-Host "`n  ??  No build folders found under $(Split-Path $projPath -Leaf)" -ForegroundColor Yellow
                 }
             }
             elseif ($item.Path -like "FLUTTER_BUILD:*") {
@@ -971,28 +971,28 @@ function Remove-SelectedItems {
                 $targetPath = Join-Path $projPath "build"
                 if (Test-Path $targetPath) {
                     Remove-Item -Path $targetPath -Recurse -Force -ErrorAction Stop
-                    Write-Host "`n  ✓ Deleted Flutter Build Folder for: $(Split-Path $projPath -Leaf)" -ForegroundColor Green
+                    Write-Host "`n  ? Deleted Flutter Build Folder for: $(Split-Path $projPath -Leaf)" -ForegroundColor Green
                     Write-Log "DELETED: Flutter Build Folder under $projPath" "SUCCESS"
                     $successCount++
                 } else {
-                    Write-Host "`n  ⚠️  No build folder found under $(Split-Path $projPath -Leaf)" -ForegroundColor Yellow
+                    Write-Host "`n  ??  No build folder found under $(Split-Path $projPath -Leaf)" -ForegroundColor Yellow
                 }
             }
             else {
                 if (Test-Path $item.Path) {
                     Remove-Item -Path $item.Path -Recurse -Force -ErrorAction Stop
-                    Write-Host "`n  ✓ Deleted: $($item.Item) ($($item.SizeGB) GB)" -ForegroundColor Green
+                    Write-Host "`n  ? Deleted: $($item.Item) ($($item.SizeGB) GB)" -ForegroundColor Green
                     Write-Log "DELETED: $($item.Item) - $($item.SizeGB) GB from $($item.Path)" "SUCCESS"
                     $successCount++
                 }
                 else {
-                    Write-Host "`n  ⚠️  Path not found: $($item.Path)" -ForegroundColor Yellow
+                    Write-Host "`n  ??  Path not found: $($item.Path)" -ForegroundColor Yellow
                     Write-Log "Path not found: $($item.Path)" "WARNING"
                 }
             }
         }
         catch {
-            Write-Host "`n  ✗ Failed to delete: $($item.Item)" -ForegroundColor Red
+            Write-Host "`n  ? Failed to delete: $($item.Item)" -ForegroundColor Red
             Write-Host "    Error: $_" -ForegroundColor Red
             Write-Log "FAILED to delete: $($item.Item) - Error: $_" "ERROR"
             $failedCount++
@@ -1000,11 +1000,11 @@ function Remove-SelectedItems {
     }
 
     Write-Host ""
-    Write-Host "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━" -ForegroundColor Cyan
+    Write-Host "????????????????????????????????????????????????" -ForegroundColor Cyan
     Write-Host "DELETION COMPLETED" -ForegroundColor Cyan
-    Write-Host "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━" -ForegroundColor Cyan
-    Write-Host "✓ Successfully deleted: $successCount items" -ForegroundColor Green
-    Write-Host "✗ Failed: $failedCount items" -ForegroundColor Red
+    Write-Host "????????????????????????????????????????????????" -ForegroundColor Cyan
+    Write-Host "? Successfully deleted: $successCount items" -ForegroundColor Green
+    Write-Host "? Failed: $failedCount items" -ForegroundColor Red
     Write-Host ""
 
     # Show disk usage before/after
@@ -1012,7 +1012,7 @@ function Remove-SelectedItems {
     if ($script:DiskBefore -and $diskAfter) {
         $freedGB = $script:DiskBefore.Used - $diskAfter.Used
         if ($freedGB -gt 0) {
-            Write-Host "✓ Space freed: $([math]::Round($freedGB, 2)) GB" -ForegroundColor Green
+            Write-Host "? Space freed: $([math]::Round($freedGB, 2)) GB" -ForegroundColor Green
         }
         Write-Host "Previous: $($script:DiskBefore.Used) GB used, $($script:DiskBefore.Free) GB free" -ForegroundColor Gray
         Write-Host "Now: $($diskAfter.Used) GB used, $($diskAfter.Free) GB free" -ForegroundColor Gray
@@ -1043,7 +1043,7 @@ function Invoke-QuickCleanup {
     }
 
     if (($script:ScanResults | Where-Object { $_.Selected }).Count -eq 0) {
-        Write-Host "❌ No LOW risk items found!" -ForegroundColor Yellow
+        Write-Host "? No LOW risk items found!" -ForegroundColor Yellow
         Read-Host "Press Enter"
         return
     }
@@ -1074,7 +1074,7 @@ function Invoke-MainLoop {
                 Scan-DevCaches
                 Scan-AppCaches
                 Write-Host ""
-                Write-Host "✓ Scan completed! Found $($script:ScanResults.Count) items to clean" -ForegroundColor Green
+                Write-Host "? Scan completed! Found $($script:ScanResults.Count) items to clean" -ForegroundColor Green
                 Write-Log "Scan completed: $($script:ScanResults.Count) items found" "INFO"
                 Write-Host ""
                 Read-Host "Press Enter to view results"
@@ -1095,7 +1095,7 @@ function Invoke-MainLoop {
                     }
                 }
                 Write-Host ""
-                Write-Host "✓ Scan completed! Found $($script:ScanResults.Count) items" -ForegroundColor Green
+                Write-Host "? Scan completed! Found $($script:ScanResults.Count) items" -ForegroundColor Green
                 Write-Host ""
                 Read-Host "Press Enter to view results"
             }
@@ -1126,7 +1126,7 @@ function Invoke-MainLoop {
                     Scan-DevCaches
                     Scan-AppCaches
                     Write-Host ""
-                    Write-Host "✓ Scan completed!" -ForegroundColor Green
+                    Write-Host "? Scan completed!" -ForegroundColor Green
                     Write-Host ""
                 }
                 Invoke-QuickCleanup
@@ -1175,6 +1175,6 @@ try {
 }
 catch {
     Write-Log "Fatal error: $_" "ERROR"
-    Write-Host "❌ Fatal error: $_" -ForegroundColor Red
+    Write-Host "? Fatal error: $_" -ForegroundColor Red
     Read-Host "Press Enter"
 }

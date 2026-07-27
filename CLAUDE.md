@@ -4,30 +4,27 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## What this is
 
-A standalone Windows disk-cleanup utility written in PowerShell. No build system, no dependencies, no tests — the deliverables are single scripts that end users run directly. Documentation is bilingual (English + Indonesian).
+A standalone Windows disk-cleanup utility written in PowerShell. No build system, no dependencies, no tests — the deliverable is a single script `DiskCleaner.ps1` that end users run directly. Documentation is bilingual (English + Indonesian).
 
 ## Running & Development Commands
 
-### Running the Interactive Tools
-Both scripts require Administrator privileges (they check and self-elevate via `Start-Process -Verb RunAs`).
+### Running the interactive tool
+The script requires Administrator privileges (it checks and self-elevates via `Start-Process -Verb RunAs`).
 If execution policy blocks running scripts, run: `Set-ExecutionPolicy -ExecutionPolicy Bypass -Scope Process`.
 
 ```powershell
-# Run the original interactive script (v1.0)
+# Run the interactive script (v1.3.0)
 .\DiskCleaner.ps1
-
-# Run the updated, feature-rich interactive tool (v1.2.0)
-.\DiskCleaner_Tool.ps1
 ```
 
 ### Syntax Validation & File Encoding Check
 Before proposing edits or committing, validate script syntax and ensure proper UTF-8 BOM encoding:
 
 ```powershell
-# Run syntax validation on DiskCleaner_Tool.ps1
+# Run syntax validation on DiskCleaner.ps1
 powershell -ExecutionPolicy Bypass -File .\check_syntax.ps1
 
-# Fix file encoding for DiskCleaner_Tool.ps1 (forces UTF-8 BOM)
+# Fix file encoding for DiskCleaner.ps1 (forces UTF-8 BOM)
 powershell -ExecutionPolicy Bypass -File .\fix_encoding.ps1
 ```
 
@@ -42,29 +39,36 @@ powershell -ExecutionPolicy Bypass -File .\fix_encoding.ps1
 
 ## Architecture
 
-There are two interactive cleaner implementations in the root directory:
+`DiskCleaner.ps1` (v1.3.0) is a consolidated interactive script designed for ease of use with a direct, streamlined flow:
 
-### 1. DiskCleaner_Tool.ps1 (v1.2.0 - Active / Main Tool)
-This is the newer, feature-rich version. It uses a category-based selection menu (0-14 choices) separating scanning and deletion by target category or executing all at once.
-- **Scanners**: 12 modular scanners (e.g., `Scan-VisualStudio`, `Scan-AndroidGradle`, `Scan-AndroidSdk`, `Scan-Flutter`, `Scan-NpmYarnPnpm`, `Scan-NuGet`, `Scan-PlatformIO`, `Scan-IdeCaches`, `Scan-WindowsTempRecycle`, `Scan-BrowserCaches`, `Scan-AppCaches`, `Scan-LargeFiles`).
-- **Data flow**: Scans append item details directly to the script-scoped `$script:ScanResults`. Deletions confirm via `Invoke-DeleteItems` using `YES` prompt confirmation.
-- **Disk Analysis**: Option 13 executes `Scan-LargeFiles` mapping files above a threshold (default 50MB) and stores findings in `$script:LargeFilesResult`. Option 14 renders `Show-HugeFilesBreakdown` analyzing space by category.
+### 1. Main Menu Options
+- **[1] Pembersihan Cepat & Aman**: Runs all scanners but filters for `Risk -eq "LOW"` items. Displays preview and asks "Apakah Anda ingin menghapus semua file sampah di atas? (Y/N)".
+- **[2] Pembersihan Mendalam**: Runs all scanners and includes both `LOW` and `MEDIUM` risk items. Displays preview and asks "Apakah Anda ingin menghapus semua file sampah di atas? (Y/N)".
+- **[3] Analisis Disk**: Opens a submenu to walk the drive for large files (`Scan-LargeFiles`) or display the ASCII breakdown chart (`Show-HugeFilesBreakdown`).
+- **[0] Keluar Aplikasi**: Exits the script.
 
-### 2. DiskCleaner.ps1 (v1.0 - Alternate Tool)
-This is the older version structured into 11 numbered sections. It uses a single unified scan flow where items are rated by safety risk.
-- **Safety Rating**: `Get-SafetyRating` categorizes items as LOW, MEDIUM, or HIGH based on their types. Unrecognized types default to HIGH risk.
-- **Scanners**: 4 coarse categories (`Scan-BrowserCache`, `Scan-TempFiles`, `Scan-DevCaches`, `Scan-AppCaches`).
-- **Data flow**: Scan outputs append to `$ScanResults`. Selection and dry-run are managed interactively through `Show-ScanResults` / `Show-SelectionMenu` / `Invoke-DryRun`.
+### 2. Scanner Categories
+Scanners append hashtable rows to `$script:ScanResults`. Target paths are built using env vars (e.g. `$env:LOCALAPPDATA`, `$env:APPDATA`, `$env:USERPROFILE`, `$env:TEMP`).
+- **Scan-BrowserCache**: Chrome, Edge, Firefox, Brave, and Opera caches.
+- **Scan-TempFiles**: User/System temp, Prefetch, CBS Logs, Crash Dumps, Windows Update Cache, and Recycle Bin.
+- **Scan-DevCaches**: npm/Yarn/pnpm caches, NuGet cache, pip cache, dotnet scratch, Composer cache, Maven repository, Gradle caches, Go modules, PlatformIO caches, VS projects build directories (`bin/obj/.vs`), Flutter build directories, and old Android SDK build-tools/platforms.
+- **Scan-AppCaches**: VS Code caches & extensions, JetBrains caches & logs, Canva/Zoom caches, and messaging caches (Slack, Teams, Discord, Spotify, WhatsApp).
+
+### 3. Deletion (`Remove-SelectedItems`)
+Funnels deletion of items passed via parameter `-ItemsToDelete`. It handles:
+- Recycle Bin purging using a COM Application Namespace `0xa` shell object.
+- Safe compiler folder cleanups: VS compiler folders (path prefixed with `VS_BINOBJ:`) and Flutter build folders (prefixed with `FLUTTER_BUILD:`) are cleaned safely to protect project source files.
+- Default path purges using recursive force deletion.
 
 ## Known Issues & Quirks to be Aware of
 
 - **UTF-8 BOM Requirement**: PowerShell 5.1 console output for ASCII boxes and emojis requires scripts to be encoded in UTF-8 with BOM. If emojis show up corrupted or syntax checks fail, run `fix_encoding.ps1`.
-- **Scoping Issues**: In `DiskCleaner.ps1`, `$ScanResults += ...` inside scanner functions appends to a local copy because the variable is not explicitly qualified. When writing to script-level results, use `$script:ScanResults` (as done in `DiskCleaner_Tool.ps1`).
-- **Conditional Return Syntax**: PowerShell does not support returning conditional constructs directly (e.g. `return if ($cond) { val }`). Rewrite conditional returns as standard `if/else` statements.
+- **Scoping**: All scanning variables (`$script:ScanResults`, `$script:DiskBefore`, etc.) must use `$script:` scope to propagate properly from functions to the main loop.
+- **Conditional Return Syntax**: PowerShell does not support returning conditional constructs directly (e.g. `return if ($cond) { val }`). Use standard `if/else` statements.
 - **Paths**: Paths are dynamically resolved using environment variables (`$env:LOCALAPPDATA`, `$env:APPDATA`, `$env:USERPROFILE`, `$env:TEMP`).
 
 ## Editing Conventions
 
 - **Console Output**: User-facing output uses colored `Write-Host` (cyan/yellow/green/red) and must preserve structural ASCII borders and emojis.
-- **Logging**: Write log entries to the daily file via `Write-Log`. Keep logs consistent with console outputs. Daily logs are written to `C:\Users\<user>\DiskCleaner_Log\cleaner_YYYYMMDD.log`.
-- **Documentation**: If changing scan categories or adding files, update the text manuals under `Documentation/` and the root `README.txt` and `FOLDER_STRUCTURE.txt`.
+- **Logging**: Write log entries to the daily file via `Write-Log`. Daily logs are written to `C:\Users\<user>\DiskCleaner_Log\cleaner_YYYYMMDD.log`.
+- **Documentation**: If changing scan categories or menus, update the text manuals under `Documentation/` and the root `README.txt` and `FOLDER_STRUCTURE.txt`.
